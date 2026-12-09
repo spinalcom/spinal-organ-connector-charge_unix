@@ -1,9 +1,12 @@
 {
   "compilerOptions": {
-    "target": "es2015",
-    "module": "commonjs",
+    "target": "ES2022",
+    "module": "node20",
+    "moduleResolution": "node16",
+    "rootDir": "src",
     "outDir": "build",
     "types": ["node"],
+    "strict": false,
     "declaration": true,
     "sourceMap": true,
     "skipLibCheck": true,
@@ -11,7 +14,7 @@
     "resolveJsonModule": true
   },
   "include": [
-    "src/**/*.ts",
+    "src/**/*.ts"
   ],
   "exclude": [
     "node_modules"

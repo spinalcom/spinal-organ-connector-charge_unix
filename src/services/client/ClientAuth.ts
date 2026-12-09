@@ -1,4 +1,4 @@
-import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
+import axios, { AxiosHeaders, AxiosInstance, AxiosRequestConfig } from 'axios';
 import fs from 'fs';
 import path from 'path';
 import { IZone } from '../../interfaces/api/IZone';
@@ -23,7 +23,7 @@ export class ClientApi {
 
     // Attach Authorization only to API calls
     this.apiAxios.interceptors.request.use((cfg) => {
-      cfg.headers = cfg.headers ?? {};
+      cfg.headers = cfg.headers ?? new AxiosHeaders();
       if (process.env.API_TOKEN) {
         cfg.headers['Authorization'] = `Bearer ${process.env.API_TOKEN}`;
       }
